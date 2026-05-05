@@ -1,0 +1,514 @@
+﻿<div class="row g-4" id="hotelList">
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="eko hotels &amp; suites" data-cat="hotel" data-price="120000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Eko Hotels &amp; Suites" loading="lazy">
+          <span class="badge-price">&#8358;120,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.8</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Eko Hotels &amp; Suites</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Victoria Island, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Eko Hotels &amp; Suites','Victoria Island, Lagos','&#8358;120,000','https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80',4.8,'A landmark 5-star hotel on Victoria Island offering world-class amenities, multiple restaurants, and stunning Atlantic views.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="transcorp hilton" data-cat="hotel" data-price="150000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Transcorp Hilton" loading="lazy">
+          <span class="badge-price">&#8358;150,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.9</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Transcorp Hilton</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Maitama, Abuja</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-dumbbell" title="Gym"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Transcorp Hilton','Maitama, Abuja','&#8358;150,000','https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80',4.9,'Nigeria premier luxury hotel in the heart of Abuja, favoured by heads of state and business leaders worldwide.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="tinapa lakeside resort" data-cat="resort" data-price="90000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="Tinapa Lakeside Resort" loading="lazy">
+          <span class="badge-price">&#8358;90,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Tinapa Lakeside Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Calabar, Cross River</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-tree-fill" title="Nature"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Tinapa Lakeside Resort','Calabar, Cross River','&#8358;90,000','https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80',4.6,'A serene lakeside escape in Calabar with lush greenery, water sports, and a unique blend of nature and luxury.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="the wheatbaker" data-cat="hotel" data-price="180000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="The Wheatbaker" loading="lazy">
+          <span class="badge-price">&#8358;180,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.9</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">The Wheatbaker</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Ikoyi, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('The Wheatbaker','Ikoyi, Lagos','&#8358;180,000','https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80',4.9,'An intimate boutique hotel in Ikoyi offering personalised service, contemporary African art, and a celebrated restaurant.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="ibom hotel &amp; golf resort" data-cat="resort" data-price="75000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Ibom Hotel &amp; Golf Resort" loading="lazy">
+          <span class="badge-price">&#8358;75,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.7</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Ibom Hotel &amp; Golf Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Uyo, Akwa Ibom</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-dribbble" title="Golf"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Ibom Hotel &amp; Golf Resort','Uyo, Akwa Ibom','&#8358;75,000','https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80',4.7,'A sprawling resort with an 18-hole golf course, tropical gardens, and a world-class spa in the Garden City of Nigeria.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="tarkwa bay beach resort" data-cat="beach" data-price="55000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Tarkwa Bay Beach Resort" loading="lazy">
+          <span class="badge-price">&#8358;55,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Tarkwa Bay Beach Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Tarkwa Bay, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-straw" title="Bar"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Tarkwa Bay Beach Resort','Tarkwa Bay, Lagos','&#8358;55,000','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',4.5,'A secluded island beach resort accessible only by boat, offering pristine sands, water sports, and unforgettable sunsets.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="presidential hotel" data-cat="hotel" data-price="95000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80" alt="Presidential Hotel" loading="lazy">
+          <span class="badge-price">&#8358;95,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Presidential Hotel</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Port Harcourt, Rivers</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Presidential Hotel','Port Harcourt, Rivers','&#8358;95,000','https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80',4.6,'A premier hotel in the oil city of Port Harcourt, offering luxury rooms, a rooftop pool, and fine dining.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="wikki warm springs lodge" data-cat="wildlife" data-price="45000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Wikki Warm Springs Lodge" loading="lazy">
+          <span class="badge-price">&#8358;45,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.7</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Wikki Warm Springs Lodge</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Yankari, Bauchi</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Wikki Warm Springs Lodge','Yankari, Bauchi','&#8358;45,000','https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80',4.7,'Nigeria largest game reserve with elephants, baboons, and the famous Wikki Warm Springs — a natural wonder.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="obudu mountain resort" data-cat="nature" data-price="65000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Obudu Mountain Resort" loading="lazy">
+          <span class="badge-price">&#8358;65,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.8</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Obudu Mountain Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Obudu, Cross River</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Obudu Mountain Resort','Obudu, Cross River','&#8358;65,000','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80',4.8,'Perched 1,576m above sea level, this iconic resort offers cable cars, cool mountain air, and breathtaking highland views.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="olumo rock heritage inn" data-cat="cultural" data-price="35000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Olumo Rock Heritage Inn" loading="lazy">
+          <span class="badge-price">&#8358;35,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Olumo Rock Heritage Inn</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Abeokuta, Ogun</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Olumo Rock Heritage Inn','Abeokuta, Ogun','&#8358;35,000','https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80',4.5,'Stay at the foot of the ancient Olumo Rock, a sacred Egba fortress with panoramic views of Abeokuta city.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="osun grove retreat" data-cat="cultural" data-price="30000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Osun Grove Retreat" loading="lazy">
+          <span class="badge-price">&#8358;30,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.4</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Osun Grove Retreat</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Osogbo, Osun</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Osun Grove Retreat','Osogbo, Osun','&#8358;30,000','https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80',4.4,'A UNESCO World Heritage site — stay near the sacred Osun-Osogbo grove, a forest sanctuary of Yoruba goddess Osun.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="gurara falls eco lodge" data-cat="waterfall" data-price="28000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=600&q=80" alt="Gurara Falls Eco Lodge" loading="lazy">
+          <span class="badge-price">&#8358;28,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Gurara Falls Eco Lodge</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Gurara, Niger State</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Gurara Falls Eco Lodge','Gurara, Niger State','&#8358;28,000','https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=600&q=80',4.5,'Wake up to the roar of Gurara Falls — one of Nigeria most spectacular waterfalls, perfect for swimming and photography.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="ikogosi warm springs resort" data-cat="waterfall" data-price="40000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Ikogosi Warm Springs Resort" loading="lazy">
+          <span class="badge-price">&#8358;40,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Ikogosi Warm Springs Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Ikogosi, Ekiti</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Ikogosi Warm Springs Resort','Ikogosi, Ekiti','&#8358;40,000','https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',4.6,'A natural wonder where warm and cold springs meet — surrounded by lush rainforest in the hills of Ekiti State.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="lekki conservation centre" data-cat="wildlife" data-price="15000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Lekki Conservation Centre" loading="lazy">
+          <span class="badge-price">&#8358;15,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.7</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Lekki Conservation Centre</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Lekki, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-camera-fill" title="Scenic Views"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Lekki Conservation Centre','Lekki, Lagos','&#8358;15,000','https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80',4.7,'Home to Africa longest canopy walkway at 401m — a thrilling nature experience in the heart of Lagos.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="badagry beach resort" data-cat="beach" data-price="42000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt="Badagry Beach Resort" loading="lazy">
+          <span class="badge-price">&#8358;42,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.4</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Badagry Beach Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Badagry, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-umbrella-fill" title="Beach"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Badagry Beach Resort','Badagry, Lagos','&#8358;42,000','https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80',4.4,'A historic coastal town with pristine beaches, slave route heritage sites, and fresh seafood by the Atlantic.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="elegushi royal beach" data-cat="beach" data-price="50000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Elegushi Royal Beach" loading="lazy">
+          <span class="badge-price">&#8358;50,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Elegushi Royal Beach</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Lekki, Lagos</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-umbrella-fill" title="Beach"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Elegushi Royal Beach','Lekki, Lagos','&#8358;50,000','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',4.5,'Lagos most popular private beach with beach bars, live music, water sports, and stunning Atlantic sunsets.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="abraka river resort" data-cat="adventure" data-price="38000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Abraka River Resort" loading="lazy">
+          <span class="badge-price">&#8358;38,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Abraka River Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Abraka, Delta</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Abraka River Resort','Abraka, Delta','&#8358;38,000','https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80',4.5,'A riverside paradise in Delta State offering boat rides, swimming in the Ethiope River, and lush tropical scenery.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="kano city hotel" data-cat="hotel" data-price="55000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80" alt="Kano City Hotel" loading="lazy">
+          <span class="badge-price">&#8358;55,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Kano City Hotel</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Kano, Kano State</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-shield-check-fill" title="Security"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Kano City Hotel','Kano, Kano State','&#8358;55,000','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80',4.5,'Experience the ancient city of Kano — visit the Emir palace, Kurmi Market, and dye pits from this comfortable base.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="argungu festival lodge" data-cat="event" data-price="25000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80" alt="Argungu Festival Lodge" loading="lazy">
+          <span class="badge-price">&#8358;25,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Argungu Festival Lodge</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Argungu, Kebbi</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Argungu Festival Lodge','Argungu, Kebbi','&#8358;25,000','https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80',4.6,'Stay for the world-famous Argungu International Fishing Festival — a UNESCO-recognised cultural spectacle on the Kebbi River.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="zuma rock view lodge" data-cat="adventure" data-price="32000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Zuma Rock View Lodge" loading="lazy">
+          <span class="badge-price">&#8358;32,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.4</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Zuma Rock View Lodge</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Suleja, Niger State</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-camera-fill" title="Scenic Views"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Zuma Rock View Lodge','Suleja, Niger State','&#8358;32,000','https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80',4.4,'Wake up to views of the iconic Zuma Rock — the Gateway to Abuja — a 725m monolith that dominates the skyline.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="nike lake resort" data-cat="resort" data-price="60000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="Nike Lake Resort" loading="lazy">
+          <span class="badge-price">&#8358;60,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Nike Lake Resort</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Enugu, Enugu State</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Nike Lake Resort','Enugu, Enugu State','&#8358;60,000','https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80',4.6,'A beautiful lakeside resort in the Coal City, offering boat rides, a private beach, and stunning sunset views.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="oguta lake holiday complex" data-cat="resort" data-price="48000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80" alt="Oguta Lake Holiday Complex" loading="lazy">
+          <span class="badge-price">&#8358;48,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Oguta Lake Holiday Complex</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Oguta, Imo State</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Oguta Lake Holiday Complex','Oguta, Imo State','&#8358;48,000','https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80',4.5,'Where the Njaba River meets Oguta Lake — a serene freshwater resort with boating, fishing, and lush greenery.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="mambilla plateau lodge" data-cat="nature" data-price="35000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80" alt="Mambilla Plateau Lodge" loading="lazy">
+          <span class="badge-price">&#8358;35,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.8</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Mambilla Plateau Lodge</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Mambilla, Taraba</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-camera-fill" title="Scenic Views"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Mambilla Plateau Lodge','Mambilla, Taraba','&#8358;35,000','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80',4.8,'Nigeria highest plateau at 1,800m — rolling tea plantations, cool misty mornings, and spectacular highland scenery.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="calabar carnival hotel" data-cat="event" data-price="70000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80" alt="Calabar Carnival Hotel" loading="lazy">
+          <span class="badge-price">&#8358;70,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.9</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Calabar Carnival Hotel</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Calabar, Cross River</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-shield-check-fill" title="Security"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Calabar Carnival Hotel','Calabar, Cross River','&#8358;70,000','https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80',4.9,'Book your stay for Africa Biggest Street Party — the Calabar Carnival in December, a month-long festival of colour and culture.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="erin ijesha waterfall camp" data-cat="waterfall" data-price="22000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80" alt="Erin Ijesha Waterfall Camp" loading="lazy">
+          <span class="badge-price">&#8358;22,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Erin Ijesha Waterfall Camp</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Erin Ijesha, Osun</p>
+          <div class="amenity-icons"><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-camera-fill" title="Scenic Views"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Erin Ijesha Waterfall Camp','Erin Ijesha, Osun','&#8358;22,000','https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80',4.6,'Seven tiers of cascading waterfalls in Osun State — a hidden gem perfect for swimming, hiking, and photography.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="idanre hills eco camp" data-cat="adventure" data-price="30000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80" alt="Idanre Hills Eco Camp" loading="lazy">
+          <span class="badge-price">&#8358;30,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.7</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Idanre Hills Eco Camp</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Idanre, Ondo</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-camera-fill" title="Scenic Views"></i><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Idanre Hills Eco Camp','Idanre, Ondo','&#8358;30,000','https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80',4.7,'Climb 660 steps to the ancient hilltop city of Idanre — a UNESCO tentative site with breathtaking views of Ondo State.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="benin heritage hostel" data-cat="hostel" data-price="12000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80" alt="Benin Heritage Hostel" loading="lazy">
+          <span class="badge-price">&#8358;12,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.3</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Benin Heritage Hostel</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Benin City, Edo</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-shield-check-fill" title="Security"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Benin Heritage Hostel','Benin City, Edo','&#8358;12,000','https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80',4.3,'Budget-friendly hostel in the ancient Benin Kingdom — explore the Royal Palace, Benin Museum, and famous bronze artworks.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="kakanfo inn &amp; spa" data-cat="spa" data-price="55000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80" alt="Kakanfo Inn &amp; Spa" loading="lazy">
+          <span class="badge-price">&#8358;55,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.7</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Kakanfo Inn &amp; Spa</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Ibadan, Oyo</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Kakanfo Inn &amp; Spa','Ibadan, Oyo','&#8358;55,000','https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80',4.7,'A luxury spa retreat in Ibadan offering full-body treatments, a heated pool, and serene gardens for total relaxation.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="sokoto travellers inn" data-cat="hostel" data-price="10000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80" alt="Sokoto Travellers Inn" loading="lazy">
+          <span class="badge-price">&#8358;10,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.2</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Sokoto Travellers Inn</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Sokoto, Sokoto State</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i><i class="bi bi-shield-check-fill" title="Security"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Sokoto Travellers Inn','Sokoto, Sokoto State','&#8358;10,000','https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80',4.2,'Affordable and clean hostel in the Seat of the Caliphate — explore the Sultan Palace, Waziri Junaidu Museum, and local markets.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="nicon luxury hotel" data-cat="hotel" data-price="80000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80" alt="Nicon Luxury Hotel" loading="lazy">
+          <span class="badge-price">&#8358;80,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.6</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Nicon Luxury Hotel</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Kaduna, Kaduna State</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Nicon Luxury Hotel','Kaduna, Kaduna State','&#8358;80,000','https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80',4.6,'A top-tier hotel in Kaduna offering modern rooms, a rooftop pool, and easy access to the Kaduna State Museum and Matsirga Waterfalls.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="lake chad eco camp" data-cat="adventure" data-price="20000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Lake Chad Eco Camp" loading="lazy">
+          <span class="badge-price">&#8358;20,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.3</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Lake Chad Eco Camp</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Maiduguri, Borno</p>
+          <div class="amenity-icons"><i class="bi bi-tree-fill" title="Nature"></i><i class="bi bi-camera-fill" title="Scenic Views"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-water" title="Pool/Water"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Lake Chad Eco Camp','Maiduguri, Borno','&#8358;20,000','https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80',4.3,'An adventurous eco camp near the shores of Lake Chad — one of Africa great lakes, with unique birdlife and fishing communities.')">View Details</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 hotel fade-up" data-name="aba wellness spa &amp; suites" data-cat="spa" data-price="45000">
+      <div class="hotel-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80" alt="Aba Wellness Spa &amp; Suites" loading="lazy">
+          <span class="badge-price">&#8358;45,000/night</span>
+          <span class="badge-rating"><i class="bi bi-star-fill me-1"></i>4.5</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="bi bi-heart-fill"></i></button>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Aba Wellness Spa &amp; Suites</h5>
+          <p class="card-loc"><i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>Aba, Abia State</p>
+          <div class="amenity-icons"><i class="bi bi-wifi" title="WiFi"></i><i class="bi bi-water" title="Pool/Water"></i><i class="bi bi-lightning-charge-fill" title="24/7 Power"></i><i class="bi bi-cup-hot-fill" title="Restaurant"></i></div>
+          <button class="btn btn-accent w-100 mt-2" onclick="openHotel('Aba Wellness Spa &amp; Suites','Aba, Abia State','&#8358;45,000','https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80',4.5,'Unwind in the commercial hub of the South-East with premium spa treatments, aromatherapy, and a tranquil pool garden.')">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>

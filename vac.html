@@ -1,0 +1,4274 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelNaija Pro — Discover Nigeria</title>
+    <meta
+      name="description"
+      content="Find the best hotels, resorts, and vacation experiences across Nigeria. Book your perfect stay with TravelNaija Pro."
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── BASE ── */
+      *, *::before, *::after { box-sizing: border-box; }
+
+      :root {
+        --accent: #ff7a00;
+        --accent-dk: #e06500;
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --text: #1a1a2e;
+        --muted: #6c757d;
+        --border: #dee2e6;
+        --radius: 16px;
+        --shadow: 0 4px 24px rgba(0,0,0,0.08);
+        --transition: 0.3s ease;
+      }
+
+      body.dark {
+        --bg: #0f0f1a;
+        --surface: #1a1a2e;
+        --text: #e8e8f0;
+        --muted: #9999bb;
+        --border: #2e2e4a;
+        --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        transition: background var(--transition), color var(--transition);
+        scroll-behavior: smooth;
+      }
+
+      /* ── SCROLLBAR ── */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        transition: background var(--transition), border-color var(--transition);
+      }
+      body.dark .navbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .navbar-brand { font-size: 1.4rem; letter-spacing: -0.5px; }
+      .brand-text { color: var(--text); transition: color var(--transition); }
+      .nav-link { font-weight: 500; color: var(--text) !important; transition: color var(--transition); }
+      .nav-link:hover { color: var(--accent) !important; }
+
+      .btn-theme {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+      .btn-theme:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 92vh;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ── HERO SLIDESHOW ── */
+      .hero-slides {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+      }
+      .hero-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.32) 100%);
+      }
+      .hero-slide.active {
+        opacity: 1;
+      }
+      .hero-slide:nth-child(1) {
+        background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80");
+      }
+      .hero-slide:nth-child(2) {
+        background-image: url("Abuja; Nigeria.jpg");
+      }
+      .hero-slide:nth-child(3) {
+        background-image: url("5 Must-See Buildings in Lagos, Nigeria _ Britannica.jpg");
+      }
+      .hero-slide:nth-child(4) {
+        background-image: url("Taking A Trip to Nigeria _ Uncharted101_com.jpg");
+      }
+      .hero-slide:nth-child(5) {
+        background-image: url("ANTV Home - AFRICAN NETWORK TELEVISION.jpg");
+      }
+      .hero-slide:nth-child(6) {
+        background-image: url("Nordic Hotel Abuja_ A Warm Nordic Feeling in Central Nigeria.jpg");
+      }
+      .hero-slide:nth-child(7) {
+        background-image: url("The Federal Palace Hotel.jpg");
+      }
+
+      /* slide dots */
+      .hero-dots {
+        position: absolute;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 2;
+      }
+      .hero-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.45);
+        border: none; cursor: pointer;
+        transition: background 0.3s, transform 0.3s;
+        padding: 0;
+      }
+      .hero-dot.active {
+        background: var(--accent);
+        transform: scale(1.3);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 80px;
+        background: linear-gradient(to top, var(--bg), transparent);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 122, 0, 0.2);
+        border: 1px solid rgba(255, 122, 0, 0.5);
+        color: #ffb366;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 1rem;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .hero p {
+        font-size: 1.15rem;
+        opacity: 0.9;
+      }
+
+      /* ── SEARCH BOX ── */
+      .search-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        max-width: 900px;
+        margin: 2rem auto 0;
+      }
+      .search-card .form-control,
+      .search-card .form-select {
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        padding: 1rem 1.1rem;
+        font-size: 1.05rem;
+        height: 54px;
+        background: var(--bg);
+        color: var(--text);
+        transition: border-color var(--transition);
+      }
+      .search-card .form-control::placeholder { color: var(--muted); }
+      .search-card .form-select option { background: var(--surface); color: var(--text); }
+      .search-card .input-group-text {
+        height: 54px; font-size: 1.1rem; padding: 0 1rem;
+        background: var(--bg); border: 1.5px solid var(--border); color: var(--muted);
+      }
+      .search-card .btn { height: 54px; font-size: 1.05rem; }
+      .search-card .form-control:focus,
+      .search-card .form-select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(255,122,0,0.15);
+        background: var(--bg); color: var(--text);
+      }
+      body.dark .search-card .form-control,
+      body.dark .search-card .form-select { border-color: var(--border); }
+
+      /* ── STATS BAR ── */
+      .stats-bar { background: var(--surface); box-shadow: var(--shadow); }
+      .stat-item { padding: 1.25rem 0; }
+      .stat-item .num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+      .stat-item .lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+      /* ── SECTION TITLES ── */
+      .section-title { font-size: 1.75rem; font-weight: 800; color: var(--text); }
+      .section-sub { color: var(--muted); margin-top: 0.25rem; }
+
+      /* ── CATEGORY CHIPS ── */
+      .cat-chip {
+        background: var(--surface);
+        border: 2px solid transparent;
+        border-radius: 14px;
+        padding: 1.25rem 0.75rem;
+        text-align: center; cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        font-weight: 600; font-size: 0.95rem;
+        color: var(--text); user-select: none;
+      }
+      .cat-chip .icon { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+      .cat-chip:hover, .cat-chip.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+        transform: translateY(-4px);
+      }
+
+      /* ── HOTEL CARDS ── */
+      .hotel-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform var(--transition), box-shadow var(--transition);
+        height: 100%;
+      }
+      .hotel-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); border-color: var(--accent); }
+      .hotel-card .img-wrap {
+        position: relative;
+        overflow: hidden;
+        height: 210px;
+      }
+      .hotel-card .img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .hotel-card:hover .img-wrap img {
+        transform: scale(1.06);
+      }
+      .hotel-card .badge-price {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(6px);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .hotel-card .badge-rating {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--accent);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .hotel-card .wishlist-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 1rem;
+        color: #ccc;
+      }
+      .hotel-card .wishlist-btn.active,
+      .hotel-card .wishlist-btn:hover {
+        color: #e74c3c;
+      }
+      .hotel-card .card-body {
+        padding: 1.1rem;
+      }
+      .hotel-card .card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--text); }
+      .hotel-card .card-loc { color: var(--muted); font-size: 0.85rem; }
+      .hotel-card .amenity-icons { font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0; }
+      .hotel-card .amenity-icons i { margin-right: 8px; }
+
+      /* ── BUTTONS ── */
+      .btn-accent {
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.6rem 1.2rem;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .btn-accent:hover {
+        background: var(--accent-dk);
+        color: white;
+        transform: translateY(-1px);
+      }
+
+      /* ── TESTIMONIALS ── */
+      .testi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        height: 100%;
+      }
+      .testi-card .stars { color: #f5a623; font-size: 0.9rem; }
+      .testi-card .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; margin-right: 0.75rem; }
+      .testi-card .name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+      .testi-card .role { font-size: 0.8rem; color: var(--muted); }
+
+      /* ── NEWSLETTER ── */
+      .newsletter {
+        background: linear-gradient(135deg, #ff7a00, #ff4500);
+        border-radius: var(--radius);
+        color: white;
+      }
+      .newsletter input {
+        border-radius: 10px;
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        flex: 1;
+      }
+      .newsletter input:focus {
+        outline: 3px solid rgba(255, 255, 255, 0.5);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #0d0d1a;
+        color: #aaa;
+      }
+      footer a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color var(--transition);
+      }
+      footer a:hover {
+        color: var(--accent);
+      }
+      footer .footer-brand {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: white;
+      }
+      footer .social-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #aaa;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+      footer .social-icon:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      /* ── MODAL ── */
+      .modal-content {
+        background: var(--surface);
+        color: var(--text);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      }
+      .modal-header { border-bottom: 1px solid var(--border); }
+      .modal-footer { border-top: 1px solid var(--border); }
+      .modal-title { color: var(--text); }
+      body.dark .btn-close { filter: invert(1); }
+      .amenity-list li { padding: 0.3rem 0; font-size: 0.95rem; color: var(--text); }
+      .amenity-list i { color: var(--accent); margin-right: 8px; }
+
+      /* ── TOAST ── */
+      .toast-container {
+        z-index: 9999;
+      }
+
+      /* ── BACK TO TOP ── */
+      #backToTop {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity var(--transition),
+          transform var(--transition);
+        box-shadow: 0 4px 16px rgba(255, 122, 0, 0.4);
+        z-index: 1000;
+      }
+      #backToTop.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #backToTop:hover {
+        transform: translateY(-3px);
+      }
+
+      /* ── FADE-IN ANIMATION ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── NO RESULTS ── */
+      #noResults {
+        display: none;
+      }
+
+      /* ── FORM STYLES ── */
+      .form-control, .form-select {
+        background: var(--bg);
+        color: var(--text);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+      }
+      .form-control::placeholder { color: var(--muted); }
+      .form-select option { background: var(--surface); color: var(--text); }
+      body.dark .form-control,
+      body.dark .form-select { background: var(--bg); border-color: var(--border); color: var(--text); }
+      .form-control:focus, .form-select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(255,122,0,0.15);
+        background: var(--bg); color: var(--text);
+      }
+      .form-label { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 576px) {
+        .hero {
+          min-height: 100svh;
+        }
+        .stat-item .num {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* ── AUTH MODAL ── */
+      .auth-tab-btn {
+        flex: 1; background: none; border: none;
+        border-bottom: 3px solid transparent;
+        padding: 0.65rem 0; font-weight: 600; font-size: 0.95rem;
+        color: var(--muted); cursor: pointer;
+        transition: color var(--transition), border-color var(--transition);
+      }
+      .auth-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+      .auth-tab-btn:hover:not(.active) { color: var(--text); }
+      .auth-panel { display: none; }
+      .auth-panel.active { display: block; }
+
+      .google-btn {
+        width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+        background: var(--surface); border: 1.5px solid var(--border);
+        border-radius: 10px; padding: 0.65rem 1rem;
+        font-size: 0.95rem; font-weight: 600; color: var(--text);
+        cursor: pointer; transition: background var(--transition), border-color var(--transition);
+      }
+      .google-btn:hover { background: var(--bg); border-color: var(--muted); }
+      .google-btn img { width: 20px; height: 20px; }
+
+      .auth-divider {
+        display: flex; align-items: center; gap: 10px;
+        color: var(--muted); font-size: 0.8rem; margin: 1rem 0;
+      }
+      .auth-divider::before, .auth-divider::after {
+        content: ""; flex: 1; height: 1px; background: var(--border);
+      }
+
+      .otp-inputs { display: flex; gap: 10px; justify-content: center; }
+      .otp-inputs input {
+        width: 48px; height: 54px; text-align: center;
+        font-size: 1.4rem; font-weight: 700;
+        border: 1.5px solid var(--border); border-radius: 10px;
+        background: var(--bg); color: var(--text);
+        transition: border-color var(--transition);
+      }
+      .otp-inputs input:focus {
+        outline: none; border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(255,122,0,0.15);
+      }
+
+      /* ── USER AVATAR (navbar) ── */
+      .user-avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        object-fit: cover;
+        vertical-align: middle;
+      }
+
+      /* ── CITY DESTINATION CARDS ── */
+      .city-card {
+        position: relative; border-radius: var(--radius);
+        overflow: hidden; cursor: pointer; height: 200px;
+        box-shadow: var(--shadow);
+        transition: transform var(--transition), box-shadow var(--transition);
+      }
+      .city-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+      .city-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+      .city-card:hover img { transform: scale(1.08); }
+      .city-card-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 60%);
+        display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem;
+      }
+      .city-card-name { font-size: 1.2rem; font-weight: 800; color: white; line-height: 1.2; }
+      .city-card-sub { font-size: 0.8rem; color: rgba(255,255,255,0.75); }
+
+      /* ── INTERNATIONAL CARDS ── */
+      .intl-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform var(--transition), box-shadow var(--transition);
+        height: 100%;
+      }
+      .intl-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); border-color: var(--accent); }
+      .intl-card img { width: 100%; height: 180px; object-fit: cover; transition: transform 0.5s ease; }
+      .intl-card:hover img { transform: scale(1.05); }
+      .intl-card-body { padding: 1.25rem; }
+      .intl-flag { font-size: 2rem; margin-bottom: 0.5rem; }
+      .intl-title { font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
+      .intl-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+      .intl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .intl-tags span {
+        background: var(--bg); border: 1px solid var(--border);
+        border-radius: 50px; padding: 3px 10px;
+        font-size: 0.75rem; color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- BACKGROUND ORBS -->
+    <div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;">
+      <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,0,0.18),transparent 70%);top:-100px;left:-150px;animation:orb1 12s ease-in-out infinite alternate;"></div>
+      <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(118,75,162,0.25),transparent 70%);bottom:-80px;right:-100px;animation:orb2 15s ease-in-out infinite alternate;"></div>
+      <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(102,126,234,0.2),transparent 70%);top:40%;left:50%;transform:translateX(-50%);animation:orb3 10s ease-in-out infinite alternate;"></div>
+    </div>
+    <style>
+      @keyframes orb1 { from{transform:translate(0,0)} to{transform:translate(80px,60px)} }
+      @keyframes orb2 { from{transform:translate(0,0)} to{transform:translate(-60px,-80px)} }
+      @keyframes orb3 { from{transform:translateX(-50%) scale(1)} to{transform:translateX(-50%) scale(1.2)} }
+    </style>
+
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg sticky-top shadow-sm"
+      id="mainNav"
+      aria-label="Main navigation"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#" aria-label="TravelNaija Home">
+          <span style="color: var(--accent)">Travel</span><span class="brand-text">Naija 🇳🇬</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+          aria-controls="navMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="#hotels">Hotels</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#cities">Cities</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#international">International</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonials">Reviews</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+            <button
+              onclick="toggleTheme()"
+              class="btn-theme"
+              id="themeBtn"
+              aria-label="Toggle dark mode"
+            >
+              <i class="bi bi-moon-fill" id="themeIcon"></i>
+            </button>
+            <button
+              id="navAuthBtn"
+              class="btn btn-outline-secondary px-3"
+              style="max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+              onclick="openAuth()"
+              aria-label="Sign in or create account"
+            >
+              <i class="bi bi-person-circle me-1"></i> Sign In
+            </button>
+            <button
+              class="btn btn-accent px-4"
+              data-bs-toggle="modal"
+              data-bs-target="#bookingModal"
+            >
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero d-flex align-items-center text-center" id="home">
+      <!-- Slideshow backgrounds -->
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide active"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+      </div>
+      <!-- Slide dots -->
+      <div class="hero-dots">
+        <button class="hero-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button class="hero-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+        <button class="hero-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        <button class="hero-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+        <button class="hero-dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+        <button class="hero-dot" onclick="goToSlide(5)" aria-label="Slide 6"></button>
+        <button class="hero-dot" onclick="goToSlide(6)" aria-label="Slide 7"></button>
+      </div>
+      <div class="container position-relative" style="z-index: 1">
+        <div class="hero-badge">
+          <i class="bi bi-star-fill me-1"></i> Nigeria's #1 Travel Platform
+        </div>
+        <h1 class="fw-bold mb-3">Discover Nigeria<br />Like Never Before</h1>
+        <p class="mb-0">
+          Find hotels, resorts, and unforgettable vacation experiences across 36
+          states
+        </p>
+
+        <div class="search-card mt-4">
+          <div class="row g-3">
+            <div class="col-md-5">
+              <div class="input-group">
+                <span
+                  class="input-group-text bg-transparent border-end-0"
+                  style="
+                    border-radius: 10px 0 0 10px;
+                    border: 1.5px solid #dee2e6;
+                    border-right: none;
+                  "
+                >
+                  <i class="bi bi-search text-muted"></i>
+                </span>
+                <input
+                  id="searchInput"
+                  type="text"
+                  class="form-control border-start-0 ps-0"
+                  style="border-radius: 0 10px 10px 0"
+                  placeholder="Search Lagos, Abuja, Calabar…"
+                  aria-label="Search destinations"
+                />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select
+                class="form-select"
+                id="filterCategory"
+                aria-label="Filter by category"
+              >
+                <option value="">All Categories</option>
+                <option value="hotel">Hotels</option>
+                <option value="beach">Beaches</option>
+                <option value="resort">Resorts</option>
+                <option value="event">Events</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select
+                class="form-select"
+                id="filterPrice"
+                aria-label="Filter by price"
+              >
+                <option value="">Any Price</option>
+                <option value="budget">Under ₦100k</option>
+                <option value="mid">₦100k–₦150k</option>
+                <option value="luxury">₦150k+</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-accent w-100" onclick="applyFilters()">
+                <i class="bi bi-sliders me-1"></i> Filter
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar py-2">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-6 col-md-3 stat-item">
+            <div class="num">500+</div>
+            <div class="lbl">Hotels Listed</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="num">36</div>
+            <div class="lbl">States Covered</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="num">50k+</div>
+            <div class="lbl">Happy Guests</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="num">4.8★</div>
+            <div class="lbl">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="container py-5" id="destinations">
+      <div class="text-center mb-4 fade-up">
+        <h2 class="section-title">Explore Categories</h2>
+        <p class="section-sub">What kind of experience are you looking for?</p>
+      </div>
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('hotel')"
+            data-cat="hotel"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🏨</span> Hotels
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('beach')"
+            data-cat="beach"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">�️</span> Beaches
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('resort')"
+            data-cat="resort"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🌿</span> Resorts
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('hostel')"
+            data-cat="hostel"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🛏️</span> Hostels
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('nature')"
+            data-cat="nature"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🌄</span> Nature
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('event')"
+            data-cat="event"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">�</span> Events
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('waterfall')"
+            data-cat="waterfall"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">💧</span> Waterfalls
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('wildlife')"
+            data-cat="wildlife"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🦁</span> Wildlife
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('cultural')"
+            data-cat="cultural"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🏛️</span> Cultural
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('spa')"
+            data-cat="spa"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">💆</span> Spa & Wellness
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('adventure')"
+            data-cat="adventure"
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🧗</span> Adventure
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 fade-up">
+          <div
+            class="cat-chip"
+            onclick="filterByCategory('')"
+            data-cat=""
+            role="button"
+            tabindex="0"
+          >
+            <span class="icon">🗺️</span> All
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOTELS -->
+    <section class="container py-5" id="hotels">
+      <div class="d-flex justify-content-between align-items-end mb-4 fade-up">
+        <div>
+          <h2 class="section-title">Top Hotels &amp; Resorts</h2>
+          <p class="section-sub mb-0">Handpicked stays across Nigeria</p>
+        </div>
+        <span id="resultCount" class="text-muted small"></span>
+      </div>
+
+      <div class="row g-4" id="hotelList">
+        <!-- Eko Hotels -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="lagos eko hotel"
+          data-cat="hotel"
+          data-price="120000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80"
+                alt="Eko Hotels & Suites, Lagos"
+                loading="lazy"
+              />
+              <span class="badge-price">₦120,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.8</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Eko Hotels &amp; Suites</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Victoria Island, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Swimming Pool"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-cup-hot-fill" title="Restaurant"></i>
+                <i class="bi bi-car-front-fill" title="Parking"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Eko Hotels &amp; Suites',
+                    'Victoria Island, Lagos',
+                    '₦120,000',
+                    'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80',
+                    4.8,
+                    'A landmark 5-star hotel on Victoria Island offering world-class amenities, multiple restaurants, and stunning Atlantic views.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transcorp Hilton -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="abuja hilton transcorp"
+          data-cat="hotel"
+          data-price="150000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80"
+                alt="Transcorp Hilton, Abuja"
+                loading="lazy"
+              />
+              <span class="badge-price">₦150,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.9</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Transcorp Hilton</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Maitama, Abuja
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Swimming Pool"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-cup-hot-fill" title="Restaurant"></i>
+                <i class="bi bi-dumbbell" title="Gym"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Transcorp Hilton',
+                    'Maitama, Abuja',
+                    '₦150,000',
+                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80',
+                    4.9,
+                    'Nigeria\'s premier luxury hotel in the heart of Abuja, favoured by heads of state and business leaders worldwide.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tinapa Lakeside -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="calabar tinapa lakeside resort"
+          data-cat="resort"
+          data-price="90000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80"
+                alt="Tinapa Lakeside, Calabar"
+                loading="lazy"
+              />
+              <span class="badge-price">₦90,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Tinapa Lakeside Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Calabar, Cross River
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Lake View"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-tree-fill" title="Nature Trails"></i>
+                <i class="bi bi-camera-fill" title="Scenic Views"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Tinapa Lakeside Resort',
+                    'Calabar, Cross River',
+                    '₦90,000',
+                    'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80',
+                    4.6,
+                    'A serene lakeside escape in Calabar with lush greenery, water sports, and a unique blend of nature and luxury.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wheatbaker Lagos -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="lagos wheatbaker ikoyi boutique"
+          data-cat="hotel"
+          data-price="180000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80"
+                alt="The Wheatbaker, Lagos"
+                loading="lazy"
+              />
+              <span class="badge-price">₦180,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.9</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">The Wheatbaker</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Ikoyi, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Pool"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-cup-hot-fill" title="Fine Dining"></i>
+                <i class="bi bi-shield-check-fill" title="Concierge"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'The Wheatbaker',
+                    'Ikoyi, Lagos',
+                    '₦180,000',
+                    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',
+                    4.9,
+                    'An intimate boutique hotel in Ikoyi offering personalised service, contemporary African art, and a celebrated restaurant.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ibom Hotel -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="uyo ibom hotel golf resort akwa ibom"
+          data-cat="resort"
+          data-price="75000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80"
+                alt="Ibom Hotel & Golf Resort, Uyo"
+                loading="lazy"
+              />
+              <span class="badge-price">₦75,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.7</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Ibom Hotel &amp; Golf Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Uyo, Akwa Ibom
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Pool"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-dribbble" title="Golf Course"></i>
+                <i class="bi bi-tree-fill" title="Gardens"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Ibom Hotel &amp; Golf Resort',
+                    'Uyo, Akwa Ibom',
+                    '₦75,000',
+                    'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80',
+                    4.7,
+                    'A sprawling resort with an 18-hole golf course, tropical gardens, and a world-class spa in the Garden City of Nigeria.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarkwa Bay Beach -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="lagos tarkwa bay beach resort"
+          data-cat="beach"
+          data-price="55000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+                alt="Tarkwa Bay Beach Resort, Lagos"
+                loading="lazy"
+              />
+              <span class="badge-price">₦55,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Tarkwa Bay Beach Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Tarkwa Bay, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi" title="Free WiFi"></i>
+                <i class="bi bi-water" title="Private Beach"></i>
+                <i class="bi bi-lightning-charge-fill" title="24/7 Power"></i>
+                <i class="bi bi-umbrella-fill" title="Beach Cabanas"></i>
+                <i class="bi bi-cup-straw" title="Beach Bar"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Tarkwa Bay Beach Resort',
+                    'Tarkwa Bay, Lagos',
+                    '₦55,000',
+                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+                    4.5,
+                    'A secluded island beach resort accessible only by boat, offering pristine sands, water sports, and unforgettable sunsets.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Port Harcourt Hotel -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="port harcourt presidential hotel rivers"
+          data-cat="hotel"
+          data-price="95000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80"
+                alt="Presidential Hotel, Port Harcourt"
+                loading="lazy"
+              />
+              <span class="badge-price">&#8358;95,000/night</span>
+              <span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Presidential Hotel</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Port Harcourt, Rivers
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i><i class="bi bi-water"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Presidential Hotel',
+                    'Port Harcourt, Rivers',
+                    '&#8358;95,000',
+                    'https://images.unsplash.com/photo-1455587734955-081b22074882?w=800&q=80',
+                    4.6,
+                    'A premier hotel in the oil city of Port Harcourt, offering luxury rooms, a rooftop pool, and fine dining.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Yankari Game Reserve -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="yankari game reserve bauchi wildlife safari"
+          data-cat="wildlife"
+          data-price="45000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80"
+                alt="Yankari Game Reserve"
+                loading="lazy"
+              />
+              <span class="badge-price">&#8358;45,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.7</span
+              >
+              <button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Wikki Warm Springs Lodge</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Yankari, Bauchi
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill" title="Safari"></i
+                ><i class="bi bi-water" title="Warm Springs"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-camera-fill" title="Wildlife"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Wikki Warm Springs Lodge',
+                    'Yankari, Bauchi',
+                    '&#8358;45,000',
+                    'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80',
+                    4.7,
+                    'Nigeria largest game reserve with elephants, baboons, and the famous Wikki Warm Springs — a natural wonder.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Obudu Mountain Resort -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="obudu mountain resort cattle ranch cross river nature"
+          data-cat="nature"
+          data-price="65000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
+                alt="Obudu Mountain Resort"
+                loading="lazy"
+              /><span class="badge-price">&#8358;65,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.8</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Obudu Mountain Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Obudu, Cross River
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Obudu Mountain Resort',
+                    'Obudu, Cross River',
+                    '&#8358;65,000',
+                    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80',
+                    4.8,
+                    'Perched 1,576m above sea level, this iconic resort offers cable cars, cool mountain air, and breathtaking highland views.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Olumo Rock Abeokuta -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="olumo rock abeokuta ogun cultural heritage"
+          data-cat="cultural"
+          data-price="35000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80"
+                alt="Olumo Rock Abeokuta"
+                loading="lazy"
+              /><span class="badge-price">&#8358;35,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Olumo Rock Heritage Inn</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Abeokuta, Ogun
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Olumo Rock Heritage Inn',
+                    'Abeokuta, Ogun',
+                    '&#8358;35,000',
+                    'https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80',
+                    4.5,
+                    'Stay at the foot of the ancient Olumo Rock, a sacred Egba fortress with panoramic views of Abeokuta city.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Osun Osogbo Sacred Grove -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="osun osogbo sacred grove osun state cultural"
+          data-cat="cultural"
+          data-price="30000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80"
+                alt="Osun Sacred Grove"
+                loading="lazy"
+              /><span class="badge-price">&#8358;30,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.4</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Osun Grove Retreat</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Osogbo, Osun
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Osun Grove Retreat',
+                    'Osogbo, Osun',
+                    '&#8358;30,000',
+                    'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80',
+                    4.4,
+                    'A UNESCO World Heritage site — stay near the sacred Osun-Osogbo grove, a forest sanctuary of Yoruba goddess Osun.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Gurara Waterfalls -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="gurara waterfalls niger state waterfall nature"
+          data-cat="waterfall"
+          data-price="28000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=600&q=80"
+                alt="Gurara Waterfalls"
+                loading="lazy"
+              /><span class="badge-price">&#8358;28,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Gurara Falls Eco Lodge</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Gurara, Niger State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-tree-fill"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Gurara Falls Eco Lodge',
+                    'Gurara, Niger State',
+                    '&#8358;28,000',
+                    'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q=80',
+                    4.5,
+                    'Wake up to the roar of Gurara Falls — one of Nigeria most spectacular waterfalls, perfect for swimming and photography.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Ikogosi Warm Springs -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="ikogosi warm springs ekiti waterfall resort"
+          data-cat="waterfall"
+          data-price="40000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80"
+                alt="Ikogosi Warm Springs"
+                loading="lazy"
+              /><span class="badge-price">&#8358;40,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Ikogosi Warm Springs Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Ikogosi, Ekiti
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-tree-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Ikogosi Warm Springs Resort',
+                    'Ikogosi, Ekiti',
+                    '&#8358;40,000',
+                    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
+                    4.6,
+                    'A natural wonder where warm and cold springs meet — surrounded by lush rainforest in the hills of Ekiti State.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Lekki Conservation Centre -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="lekki conservation centre lagos nature wildlife canopy"
+          data-cat="wildlife"
+          data-price="15000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80"
+                alt="Lekki Conservation Centre"
+                loading="lazy"
+              /><span class="badge-price">&#8358;15,000/day</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.7</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Lekki Conservation Centre</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Lekki, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-camera-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Lekki Conservation Centre',
+                    'Lekki, Lagos',
+                    '&#8358;15,000',
+                    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
+                    4.7,
+                    'Home to Africa longest canopy walkway at 401m — a thrilling nature experience in the heart of Lagos.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Badagry Beach -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="badagry beach lagos slave history heritage"
+          data-cat="beach"
+          data-price="42000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80"
+                alt="Badagry Beach"
+                loading="lazy"
+              /><span class="badge-price">&#8358;42,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.4</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Badagry Beach Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Badagry, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-umbrella-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Badagry Beach Resort',
+                    'Badagry, Lagos',
+                    '&#8358;42,000',
+                    'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80',
+                    4.4,
+                    'A historic coastal town with pristine beaches, slave route heritage sites, and fresh seafood by the Atlantic.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Elegushi Beach -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="elegushi beach lekki lagos private beach"
+          data-cat="beach"
+          data-price="50000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+                alt="Elegushi Beach Lagos"
+                loading="lazy"
+              /><span class="badge-price">&#8358;50,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Elegushi Royal Beach</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Lekki, Lagos
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-umbrella-fill"></i
+                ><i class="bi bi-wifi"></i><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Elegushi Royal Beach',
+                    'Lekki, Lagos',
+                    '&#8358;50,000',
+                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+                    4.5,
+                    'Lagos most popular private beach with beach bars, live music, water sports, and stunning Atlantic sunsets.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Abraka River Resort -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="abraka river resort delta state adventure"
+          data-cat="adventure"
+          data-price="38000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"
+                alt="Abraka River Resort"
+                loading="lazy"
+              /><span class="badge-price">&#8358;38,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Abraka River Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Abraka, Delta
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-tree-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Abraka River Resort',
+                    'Abraka, Delta',
+                    '&#8358;38,000',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',
+                    4.5,
+                    'A riverside paradise in Delta State offering boat rides, swimming in the Ethiope River, and lush tropical scenery.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Kano City Hotel -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="kano city hotel northern nigeria cultural"
+          data-cat="hotel"
+          data-price="55000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80"
+                alt="Kano City Hotel"
+                loading="lazy"
+              /><span class="badge-price">&#8358;55,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Kano City Hotel</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Kano, Kano State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-shield-check-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Kano City Hotel',
+                    'Kano, Kano State',
+                    '&#8358;55,000',
+                    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80',
+                    4.5,
+                    'Experience the ancient city of Kano — visit the Emir palace, Kurmi Market, and dye pits from this comfortable base.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Argungu Fishing Festival -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="argungu fishing festival kebbi cultural event"
+          data-cat="event"
+          data-price="25000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80"
+                alt="Argungu Festival"
+                loading="lazy"
+              /><span class="badge-price">&#8358;25,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Argungu Festival Lodge</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Argungu, Kebbi
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Argungu Festival Lodge',
+                    'Argungu, Kebbi',
+                    '&#8358;25,000',
+                    'https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=800&q=80',
+                    4.6,
+                    'Stay for the world-famous Argungu International Fishing Festival — a UNESCO-recognised cultural spectacle on the Kebbi River.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Zuma Rock Abuja -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="zuma rock abuja niger state adventure nature"
+          data-cat="adventure"
+          data-price="32000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80"
+                alt="Zuma Rock"
+                loading="lazy"
+              /><span class="badge-price">&#8358;32,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.4</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Zuma Rock View Lodge</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Suleja, Niger State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-camera-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Zuma Rock View Lodge',
+                    'Suleja, Niger State',
+                    '&#8358;32,000',
+                    'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80',
+                    4.4,
+                    'Wake up to views of the iconic Zuma Rock — the Gateway to Abuja — a 725m monolith that dominates the skyline.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Enugu Nike Lake Resort -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="enugu nike lake resort enugu state"
+          data-cat="resort"
+          data-price="60000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80"
+                alt="Nike Lake Resort Enugu"
+                loading="lazy"
+              /><span class="badge-price">&#8358;60,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Nike Lake Resort</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Enugu, Enugu State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Nike Lake Resort',
+                    'Enugu, Enugu State',
+                    '&#8358;60,000',
+                    'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80',
+                    4.6,
+                    'A beautiful lakeside resort in the Coal City, offering boat rides, a private beach, and stunning sunset views.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Anambra Oguta Lake -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="oguta lake anambra resort nature"
+          data-cat="resort"
+          data-price="48000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80"
+                alt="Oguta Lake Anambra"
+                loading="lazy"
+              /><span class="badge-price">&#8358;48,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Oguta Lake Holiday Complex</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Oguta, Imo State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-tree-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Oguta Lake Holiday Complex',
+                    'Oguta, Imo State',
+                    '&#8358;48,000',
+                    'https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=800&q=80',
+                    4.5,
+                    'Where the Njaba River meets Oguta Lake — a serene freshwater resort with boating, fishing, and lush greenery.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Mambilla Plateau -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="mambilla plateau taraba nature adventure highland"
+          data-cat="nature"
+          data-price="35000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80"
+                alt="Mambilla Plateau Taraba"
+                loading="lazy"
+              /><span class="badge-price">&#8358;35,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.8</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Mambilla Plateau Lodge</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Mambilla, Taraba
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-camera-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Mambilla Plateau Lodge',
+                    'Mambilla, Taraba',
+                    '&#8358;35,000',
+                    'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&q=80',
+                    4.8,
+                    'Nigeria highest plateau at 1,800m — rolling tea plantations, cool misty mornings, and spectacular highland scenery.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Calabar Carnival -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="calabar carnival cross river event festival"
+          data-cat="event"
+          data-price="70000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80"
+                alt="Calabar Carnival"
+                loading="lazy"
+              /><span class="badge-price">&#8358;70,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.9</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Calabar Carnival Hotel</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Calabar, Cross River
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-shield-check-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Calabar Carnival Hotel',
+                    'Calabar, Cross River',
+                    '&#8358;70,000',
+                    'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80',
+                    4.9,
+                    'Book your stay for Africa Biggest Street Party — the Calabar Carnival in December, a month-long festival of colour and culture.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Erin Ijesha Waterfall -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="erin ijesha waterfall osun state waterfall"
+          data-cat="waterfall"
+          data-price="22000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80"
+                alt="Erin Ijesha Waterfall"
+                loading="lazy"
+              /><span class="badge-price">&#8358;22,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Erin Ijesha Waterfall Camp</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Erin Ijesha, Osun
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-water"></i><i class="bi bi-tree-fill"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-camera-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Erin Ijesha Waterfall Camp',
+                    'Erin Ijesha, Osun',
+                    '&#8358;22,000',
+                    'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800&q=80',
+                    4.6,
+                    'Seven tiers of cascading waterfalls in Osun State — a hidden gem perfect for swimming, hiking, and photography.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Idanre Hills -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="idanre hills ondo state adventure nature"
+          data-cat="adventure"
+          data-price="30000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80"
+                alt="Idanre Hills Ondo"
+                loading="lazy"
+              /><span class="badge-price">&#8358;30,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.7</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Idanre Hills Eco Camp</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Idanre, Ondo
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-camera-fill"></i
+                ><i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Idanre Hills Eco Camp',
+                    'Idanre, Ondo',
+                    '&#8358;30,000',
+                    'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80',
+                    4.7,
+                    'Climb 660 steps to the ancient hilltop city of Idanre — a UNESCO tentative site with breathtaking views of Ondo State.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Benin City Hostel -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="benin city hostel edo state budget"
+          data-cat="hostel"
+          data-price="12000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80"
+                alt="Benin City Hostel"
+                loading="lazy"
+              /><span class="badge-price">&#8358;12,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.3</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Benin Heritage Hostel</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Benin City, Edo
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-shield-check-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Benin Heritage Hostel',
+                    'Benin City, Edo',
+                    '&#8358;12,000',
+                    'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80',
+                    4.3,
+                    'Budget-friendly hostel in the ancient Benin Kingdom — explore the Royal Palace, Benin Museum, and famous bronze artworks.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Ibadan Spa Wellness -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="ibadan spa wellness oyo state"
+          data-cat="spa"
+          data-price="55000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80"
+                alt="Ibadan Spa Wellness"
+                loading="lazy"
+              /><span class="badge-price">&#8358;55,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.7</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Kakanfo Inn &amp; Spa</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Ibadan, Oyo
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i><i class="bi bi-water"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Kakanfo Inn &amp; Spa',
+                    'Ibadan, Oyo',
+                    '&#8358;55,000',
+                    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80',
+                    4.7,
+                    'A luxury spa retreat in Ibadan offering full-body treatments, a heated pool, and serene gardens for total relaxation.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Sokoto Usmanu Hostel -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="sokoto hostel budget northern nigeria"
+          data-cat="hostel"
+          data-price="10000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80"
+                alt="Sokoto Budget Hostel"
+                loading="lazy"
+              /><span class="badge-price">&#8358;10,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.2</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Sokoto Travellers Inn</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Sokoto, Sokoto State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i
+                ><i class="bi bi-shield-check-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Sokoto Travellers Inn',
+                    'Sokoto, Sokoto State',
+                    '&#8358;10,000',
+                    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80',
+                    4.2,
+                    'Affordable and clean hostel in the Seat of the Caliphate — explore the Sultan Palace, Waziri Junaidu Museum, and local markets.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Kaduna Nicon Luxury -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="kaduna nicon luxury hotel kaduna state"
+          data-cat="hotel"
+          data-price="80000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80"
+                alt="Nicon Luxury Kaduna"
+                loading="lazy"
+              /><span class="badge-price">&#8358;80,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.6</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Nicon Luxury Hotel</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Kaduna, Kaduna State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i><i class="bi bi-water"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Nicon Luxury Hotel',
+                    'Kaduna, Kaduna State',
+                    '&#8358;80,000',
+                    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&q=80',
+                    4.6,
+                    'A top-tier hotel in Kaduna offering modern rooms, a rooftop pool, and easy access to the Kaduna State Museum and Matsirga Waterfalls.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Borno Sambisa Eco Camp -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="lake chad borno maiduguri adventure nature"
+          data-cat="adventure"
+          data-price="20000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80"
+                alt="Lake Chad Borno"
+                loading="lazy"
+              /><span class="badge-price">&#8358;20,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.3</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Lake Chad Eco Camp</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Maiduguri, Borno
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-tree-fill"></i><i class="bi bi-camera-fill"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-water"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Lake Chad Eco Camp',
+                    'Maiduguri, Borno',
+                    '&#8358;20,000',
+                    'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80',
+                    4.3,
+                    'An adventurous eco camp near the shores of Lake Chad — one of Africa great lakes, with unique birdlife and fishing communities.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Abia Spa Retreat -->
+        <div
+          class="col-md-6 col-lg-4 hotel fade-up"
+          data-name="aba abia spa wellness retreat"
+          data-cat="spa"
+          data-price="45000"
+        >
+          <div class="hotel-card">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80"
+                alt="Abia Spa Retreat"
+                loading="lazy"
+              /><span class="badge-price">&#8358;45,000/night</span
+              ><span class="badge-rating"
+                ><i class="bi bi-star-fill me-1"></i>4.5</span
+              ><button
+                class="wishlist-btn"
+                onclick="toggleWishlist(this)"
+                aria-label="Add to wishlist"
+              >
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Aba Wellness Spa &amp; Suites</h5>
+              <p class="card-loc">
+                <i
+                  class="bi bi-geo-alt-fill me-1"
+                  style="color: var(--accent)"
+                ></i
+                >Aba, Abia State
+              </p>
+              <div class="amenity-icons">
+                <i class="bi bi-wifi"></i><i class="bi bi-water"></i
+                ><i class="bi bi-lightning-charge-fill"></i
+                ><i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <button
+                class="btn btn-accent w-100 mt-1"
+                onclick="
+                  openHotel(
+                    'Aba Wellness Spa &amp; Suites',
+                    'Aba, Abia State',
+                    '&#8358;45,000',
+                    'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800&q=80',
+                    4.5,
+                    'Unwind in the commercial hub of the South-East with premium spa treatments, aromatherapy, and a tranquil pool garden.',
+                  )
+                "
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Results -->
+      <div id="noResults" class="text-center py-5">
+        <i class="bi bi-search fs-1 text-muted"></i>
+        <p class="mt-3 text-muted">
+          No hotels found matching your search. Try different keywords.
+        </p>
+        <button class="btn btn-accent" onclick="clearSearch()">
+          Clear Search
+        </button>
+      </div>
+    </section>
+
+    <!-- CITY DESTINATIONS -->
+    <section class="container py-5" id="cities">
+      <div class="text-center mb-4 fade-up">
+        <h2 class="section-title">Top Destinations</h2>
+        <p class="section-sub">Browse hotels by city across Nigeria</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3 fade-up">
+          <div class="city-card" onclick="filterByCity('lagos')" role="button" tabindex="0" aria-label="Browse Lagos hotels">
+            <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=600&q=80" alt="Lagos skyline" />
+            <div class="city-card-overlay">
+              <div class="city-card-name">Lagos</div>
+              <div class="city-card-sub">South West</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="city-card" onclick="filterByCity('abuja')" role="button" tabindex="0" aria-label="Browse Abuja hotels">
+            <img src="https://images.unsplash.com/photo-1575444758702-4a6b9222336e?w=600&q=80" alt="Abuja city" />
+            <div class="city-card-overlay">
+              <div class="city-card-name">Abuja</div>
+              <div class="city-card-sub">FCT</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="city-card" onclick="filterByCity('calabar')" role="button" tabindex="0" aria-label="Browse Calabar hotels">
+            <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=600&q=80" alt="Calabar waterfront" />
+            <div class="city-card-overlay">
+              <div class="city-card-name">Calabar</div>
+              <div class="city-card-sub">Cross River</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="city-card" onclick="filterByCity('port harcourt')" role="button" tabindex="0" aria-label="Browse Port Harcourt hotels">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80" alt="Port Harcourt" />
+            <div class="city-card-overlay">
+              <div class="city-card-name">Port Harcourt</div>
+              <div class="city-card-sub">Rivers State</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNATIONAL PACKAGES -->
+    <section class="container py-5" id="international">
+      <div class="text-center mb-4 fade-up">
+        <h2 class="section-title">International Packages</h2>
+        <p class="section-sub">Curated travel experiences beyond Nigeria</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 fade-up">
+          <div class="intl-card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai skyline" />
+            <div class="intl-card-body">
+              <div class="intl-flag">🇦🇪</div>
+              <h5 class="intl-title">Dubai, UAE</h5>
+              <p class="intl-desc">Luxury desert escapes, world-class shopping, and iconic skylines. Experience the future of travel.</p>
+              <div class="intl-tags">
+                <span>✈️ Flights available</span>
+                <span>🏨 5-star hotels</span>
+                <span>🌅 Desert safari</span>
+              </div>
+              <button class="btn btn-accent w-100 mt-3" onclick="showToast('Dubai packages coming in Phase 2! 🌍','bg-warning text-dark')">
+                <i class="bi bi-globe me-2"></i>Explore Dubai
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="intl-card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris Eiffel Tower" />
+            <div class="intl-card-body">
+              <div class="intl-flag">🇫🇷</div>
+              <h5 class="intl-title">Paris, France</h5>
+              <p class="intl-desc">The city of love, art, and cuisine. Stroll along the Seine and discover timeless European elegance.</p>
+              <div class="intl-tags">
+                <span>✈️ Flights available</span>
+                <span>🏨 Boutique hotels</span>
+                <span>🗼 Eiffel Tower</span>
+              </div>
+              <button class="btn btn-accent w-100 mt-3" onclick="showToast('Paris packages coming in Phase 2! 🌍','bg-warning text-dark')">
+                <i class="bi bi-globe me-2"></i>Explore Paris
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="intl-card">
+            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York City skyline" />
+            <div class="intl-card-body">
+              <div class="intl-flag">🇺🇸</div>
+              <h5 class="intl-title">New York City, USA</h5>
+              <p class="intl-desc">The city that never sleeps. Broadway shows, Central Park, and the iconic Manhattan skyline await.</p>
+              <div class="intl-tags">
+                <span>✈️ Flights available</span>
+                <span>🏨 Manhattan stays</span>
+                <span>🗽 Statue of Liberty</span>
+              </div>
+              <button class="btn btn-accent w-100 mt-3" onclick="showToast('NYC packages coming in Phase 2! 🌍','bg-warning text-dark')">
+                <i class="bi bi-globe me-2"></i>Explore NYC
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container py-5" id="testimonials">
+      <div class="text-center mb-4 fade-up">
+        <h2 class="section-title">What Guests Say</h2>
+        <p class="section-sub">Real reviews from real travellers</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 fade-up">
+          <div class="testi-card">
+            <div class="stars mb-2">★★★★★</div>
+            <p class="mb-3">
+              "Booked Eko Hotels through TravelNaija and the experience was
+              seamless. The hotel was exactly as described — absolutely stunning
+              views of the Atlantic."
+            </p>
+            <div class="d-flex align-items-center">
+              <img
+                src="https://i.pravatar.cc/80?img=47"
+                alt="Amaka O."
+                class="avatar"
+              />
+              <div>
+                <div class="name">Amaka Okonkwo</div>
+                <div class="role">Lagos, Nigeria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="testi-card">
+            <div class="stars mb-2">★★★★★</div>
+            <p class="mb-3">
+              "Transcorp Hilton was everything I expected and more. The booking
+              process on TravelNaija was quick and the price was unbeatable.
+              Will definitely use again!"
+            </p>
+            <div class="d-flex align-items-center">
+              <img
+                src="https://i.pravatar.cc/80?img=12"
+                alt="Emeka A."
+                class="avatar"
+              />
+              <div>
+                <div class="name">Emeka Adeyemi</div>
+                <div class="role">Abuja, Nigeria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="testi-card">
+            <div class="stars mb-2">★★★★☆</div>
+            <p class="mb-3">
+              "Tinapa Lakeside was a hidden gem. The nature trails and lake
+              views were breathtaking. TravelNaija helped me discover places I
+              never knew existed in Nigeria."
+            </p>
+            <div class="d-flex align-items-center">
+              <img
+                src="https://i.pravatar.cc/80?img=32"
+                alt="Ngozi E."
+                class="avatar"
+              />
+              <div>
+                <div class="name">Ngozi Eze</div>
+                <div class="role">Port Harcourt, Nigeria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="container py-4" id="contact">
+      <div class="newsletter p-4 p-md-5 fade-up">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <h3 class="fw-bold mb-1">Get Exclusive Deals</h3>
+            <p class="mb-0 opacity-75">
+              Subscribe for the best hotel offers across Nigeria, delivered
+              weekly.
+            </p>
+          </div>
+          <div class="col-md-6">
+            <form onsubmit="subscribeNewsletter(event)" class="d-flex gap-2">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Enter your email address"
+                id="newsletterEmail"
+                required
+                aria-label="Email for newsletter"
+              />
+              <button
+                type="submit"
+                class="btn btn-light fw-bold px-4 text-nowrap"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-5 pb-3 mt-4">
+      <div class="container">
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="footer-brand mb-2">
+              <span style="color: var(--accent)">Travel</span>Naija 🇳🇬
+            </div>
+            <p style="font-size: 0.9rem">
+              Nigeria's leading travel platform. Discover the beauty of Nigeria,
+              one stay at a time.
+            </p>
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="social-icon" aria-label="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" class="social-icon" aria-label="Twitter/X"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+              <a href="#" class="social-icon" aria-label="Instagram"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="social-icon" aria-label="WhatsApp"
+                ><i class="bi bi-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white fw-bold mb-3">Explore</h6>
+            <ul class="list-unstyled" style="font-size: 0.9rem">
+              <li class="mb-2"><a href="#hotels">Hotels</a></li>
+              <li class="mb-2"><a href="#destinations">Destinations</a></li>
+              <li class="mb-2"><a href="#testimonials">Reviews</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white fw-bold mb-3">Company</h6>
+            <ul class="list-unstyled" style="font-size: 0.9rem">
+              <li class="mb-2"><a href="#">About Us</a></li>
+              <li class="mb-2"><a href="#">Careers</a></li>
+              <li class="mb-2"><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h6 class="text-white fw-bold mb-3">Contact</h6>
+            <p style="font-size: 0.9rem">
+              <i
+                class="bi bi-envelope-fill me-2"
+                style="color: var(--accent)"
+              ></i
+              >hello@travelnaija.ng
+            </p>
+            <p style="font-size: 0.9rem">
+              <i
+                class="bi bi-telephone-fill me-2"
+                style="color: var(--accent)"
+              ></i
+              >+234 800 TRAVEL
+            </p>
+            <p style="font-size: 0.9rem">
+              <i
+                class="bi bi-geo-alt-fill me-2"
+                style="color: var(--accent)"
+              ></i
+              >Victoria Island, Lagos
+            </p>
+          </div>
+        </div>
+        <hr style="border-color: rgba(255, 255, 255, 0.1)" />
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
+          style="font-size: 0.85rem"
+        >
+          <span>© 2026 TravelNaija Pro. All rights reserved.</span>
+          <div class="d-flex gap-3">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <!-- CONFIRMATION MODAL -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-modal="true">
+      <div class="modal-dialog modal-dialog-centered" style="max-width:460px">
+        <div class="modal-content p-2">
+          <div class="modal-header border-0 pb-0 text-center d-block">
+            <div style="font-size:3rem">🎉</div>
+            <h5 class="modal-title fw-bold mt-2" id="confirmModalLabel">Booking Confirmed!</h5>
+            <p class="small mb-0 text-muted">Your reservation has been received</p>
+          </div>
+          <div class="modal-body">
+            <div class="rounded-3 p-3 mb-3" style="background:rgba(255,122,0,0.08);border:1px solid rgba(255,122,0,0.25)">
+              <div class="text-center mb-2">
+                <span class="small fw-bold text-muted">BOOKING REFERENCE</span><br>
+                <span class="fs-4 fw-bold" style="color:var(--accent)" id="confRef">—</span>
+              </div>
+            </div>
+            <div class="rounded-3 p-3" style="background:var(--bg);border:1px solid var(--border)">
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="small text-muted">Hotel</span>
+                <span class="small fw-bold" id="confHotel">—</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="small text-muted">Check-in</span>
+                <span class="small fw-bold" id="confCheckin">—</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="small text-muted">Check-out</span>
+                <span class="small fw-bold" id="confCheckout">—</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="small text-muted">Duration</span>
+                <span class="small fw-bold" id="confNights">—</span>
+              </div>
+              <div class="d-flex justify-content-between py-2">
+                <span class="small text-muted">Guests</span>
+                <span class="small fw-bold" id="confGuests">—</span>
+              </div>
+            </div>
+            <p class="small text-center mt-3 mb-0 text-muted">
+              <i class="bi bi-envelope me-1"></i>A confirmation will be sent to your email.
+            </p>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-accent w-100" data-bs-dismiss="modal">
+              <i class="bi bi-check-circle me-2"></i>Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="authModal"
+      tabindex="-1"
+      aria-labelledby="authModalLabel"
+      aria-modal="true"
+    >
+      <div class="modal-dialog modal-dialog-centered" style="max-width: 440px">
+        <div class="modal-content p-1">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold" id="authModalLabel">
+              <span style="color: var(--accent)">Travel</span>Naija Account
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-2">
+            <!-- Tabs -->
+            <div class="d-flex border-bottom mb-3">
+              <button
+                class="auth-tab-btn active"
+                onclick="switchAuthTab('login', this)"
+              >
+                Sign In
+              </button>
+              <button
+                class="auth-tab-btn"
+                onclick="switchAuthTab('signup', this)"
+              >
+                Create Account
+              </button>
+            </div>
+
+            <!-- LOGIN PANEL -->
+            <div class="auth-panel active" id="panel-login">
+              <button class="google-btn mb-2" onclick="googleSignIn()">
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  alt="Google"
+                />
+                Continue with Google
+              </button>
+              <div class="auth-divider">or sign in with email</div>
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="loginEmail"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="loginEmail"
+                    placeholder="you@gmail.com"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label
+                    class="form-label d-flex justify-content-between"
+                    for="loginPass"
+                  >
+                    Password
+                    <a
+                      href="#"
+                      class="text-decoration-none small"
+                      style="color: var(--accent)"
+                      onclick="showOtpRequest(event)"
+                      >Use OTP instead</a
+                    >
+                  </label>
+                  <div class="input-group">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="loginPass"
+                      placeholder="Enter password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      onclick="togglePwd('loginPass', this)"
+                      style="border-radius: 0 10px 10px 0"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-accent w-100"
+                  onclick="doLogin()"
+                >
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </button>
+              </form>
+            </div>
+
+            <!-- SIGN UP PANEL -->
+            <div class="auth-panel" id="panel-signup">
+              <button class="google-btn mb-2" onclick="googleSignIn()">
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  alt="Google"
+                />
+                Sign up with Google
+              </button>
+              <div class="auth-divider">or create with email</div>
+              <form id="signupForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="signupName">Full Name</label>
+                  <input
+                    class="form-control"
+                    id="signupName"
+                    placeholder="e.g. Amaka Okonkwo"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="signupEmail"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="signupEmail"
+                    placeholder="you@gmail.com"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="signupPhone"
+                    >Phone Number
+                    <span class="text-muted fw-normal small"
+                      >(for OTP)</span
+                    ></label
+                  >
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="signupPhone"
+                    placeholder="+234 800 000 0000"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="signupPass">Password</label>
+                  <div class="input-group">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="signupPass"
+                      placeholder="Min. 8 characters"
+                      required
+                      minlength="8"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      onclick="togglePwd('signupPass', this)"
+                      style="border-radius: 0 10px 10px 0"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-accent w-100"
+                  onclick="doSignup()"
+                >
+                  <i class="bi bi-person-plus me-2"></i>Create Account
+                </button>
+              </form>
+            </div>
+
+            <!-- OTP PANEL -->
+            <div class="auth-panel" id="panel-otp">
+              <p class="text-muted small mb-3" id="otpDesc">
+                A 6-digit code has been sent to your email/phone.
+              </p>
+              <div class="otp-inputs mb-3" id="otpInputs">
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 1"
+                />
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 2"
+                />
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 3"
+                />
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 4"
+                />
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 5"
+                />
+                <input
+                  type="text"
+                  maxlength="1"
+                  inputmode="numeric"
+                  pattern="[0-9]"
+                  aria-label="OTP digit 6"
+                />
+              </div>
+              <button
+                type="button"
+                class="btn btn-accent w-100 mb-2"
+                onclick="verifyOtp()"
+              >
+                <i class="bi bi-shield-check me-2"></i>Verify Code
+              </button>
+              <button
+                type="button"
+                class="btn btn-link w-100 text-muted small"
+                onclick="resendOtp()"
+              >
+                Resend code <span id="otpTimer"></span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-link w-100 text-muted small"
+                onclick="switchAuthTab('login', null)"
+              >
+                &larr; Back to Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTEL DETAIL MODAL -->
+    <div
+      class="modal fade"
+      id="hotelModal"
+      tabindex="-1"
+      aria-labelledby="hotelTitle"
+      aria-modal="true"
+    >
+      <div
+        class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title fw-bold" id="hotelTitle"></h5>
+              <p class="mb-0 small" style="color:rgba(255,255,255,0.6)" id="hotelLocation"></p>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-0">
+            <img
+              id="hotelImg"
+              src=""
+              alt=""
+              class="w-100"
+              style="height: 260px; object-fit: cover"
+            />
+            <div class="p-4">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <div>
+                  <span
+                    class="fs-4 fw-bold"
+                    style="color: var(--accent)"
+                    id="hotelPrice"
+                  ></span>
+                  <span class="small" style="color:rgba(255,255,255,0.6)">/night</span>
+                </div>
+                <div>
+                  <span
+                    class="badge bg-warning text-dark fs-6 px-3 py-2"
+                    id="hotelRating"
+                  ></span>
+                </div>
+              </div>
+              <!-- Price Breakdown -->
+              <div class="rounded-3 p-3 mb-4" style="background:var(--bg);border:1px solid var(--border)">
+                <div class="d-flex justify-content-between small mb-2" style="color:var(--muted)">
+                  <span>Nightly rate</span><span id="breakdownNightly">—</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2" style="color:var(--muted)">
+                  <span>Service charge (7.5%)</span><span id="breakdownTax">—</span>
+                </div>
+                <hr style="border-color:var(--border);margin:0.5rem 0">
+                <div class="d-flex justify-content-between fw-bold" style="color:var(--text)">
+                  <span>Total (1 night)</span><span id="breakdownTotal">—</span>
+                </div>
+              </div>
+              <p id="hotelDesc" style="color:var(--muted)" class="mb-4"></p>
+              <h6 class="fw-bold mb-3" style="color:var(--text)">Amenities</h6>
+              <ul class="amenity-list list-unstyled row">
+                <li class="col-6 mb-2">
+                  <i class="bi bi-wifi"></i> Free High-Speed WiFi
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-water"></i> Swimming Pool
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-lightning-charge-fill"></i> 24/7 Power Supply
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-cup-hot-fill"></i> Restaurant &amp; Bar
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-car-front-fill"></i> Free Parking
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-shield-check-fill"></i> 24/7 Security
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-wind"></i> Air Conditioning
+                </li>
+                <li class="col-6 mb-2">
+                  <i class="bi bi-tv-fill"></i> Smart TV
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-accent px-4"
+              id="proceedBookBtn"
+            >
+              <i class="bi bi-calendar-check me-2"></i>Book This Hotel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING MODAL -->
+    <div
+      class="modal fade"
+      id="bookingModal"
+      tabindex="-1"
+      aria-labelledby="bookingModalLabel"
+      aria-modal="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-1">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold" id="bookingModalLabel">
+              <i
+                class="bi bi-calendar-check me-2"
+                style="color: var(--accent)"
+              ></i
+              >Book Your Stay
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="small mb-3" style="color:rgba(255,255,255,0.6)" id="bookingHotelName"></p>
+            <form id="bookingForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="guestName">Full Name</label>
+                <input
+                  class="form-control"
+                  id="guestName"
+                  placeholder="e.g. Amaka Okonkwo"
+                  required
+                />
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="guestEmail">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="guestEmail"
+                  placeholder="you@example.com"
+                  required
+                />
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label class="form-label" for="checkIn">Check-in</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="checkIn"
+                    required
+                  />
+                  <div class="invalid-feedback">Select a check-in date.</div>
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="checkOut">Check-out</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="checkOut"
+                    required
+                  />
+                  <div class="invalid-feedback">Select a check-out date.</div>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label class="form-label" for="adultsCount">Adults</label>
+                  <select class="form-select" id="adultsCount" required>
+                    <option value="">Select</option>
+                    <option value="1" selected>1 Adult</option>
+                    <option value="2">2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                    <option value="5">5+ Adults</option>
+                  </select>
+                  <div class="invalid-feedback">Please select adults.</div>
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="childrenCount">Children</label>
+                  <select class="form-select" id="childrenCount">
+                    <option value="0">0 Children</option>
+                    <option value="1">1 Child</option>
+                    <option value="2">2 Children</option>
+                    <option value="3">3 Children</option>
+                    <option value="4">4+ Children</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="specialReq"
+                  >Special Requests
+                  <span class="text-muted fw-normal">(optional)</span></label
+                >
+                <textarea
+                  class="form-control"
+                  id="specialReq"
+                  rows="2"
+                  placeholder="e.g. early check-in, sea view room…"
+                ></textarea>
+              </div>
+              <div
+                id="bookingSummary"
+                class="alert alert-warning d-none small"
+              ></div>
+            </form>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-accent px-4"
+              onclick="confirmBooking()"
+            >
+              <i class="bi bi-check-circle me-2"></i>Confirm Booking
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="mainToast"
+        class="toast align-items-center border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body fw-semibold" id="toastMsg"></div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button
+      id="backToTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Back to top"
+    >
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script>
+      /* ── HERO SLIDESHOW ── */
+      (function () {
+        const slides = document.querySelectorAll(".hero-slide");
+        const dots   = document.querySelectorAll(".hero-dot");
+        let current  = 0;
+        let timer;
+
+        function goToSlide(n) {
+          slides[current].classList.remove("active");
+          dots[current].classList.remove("active");
+          current = (n + slides.length) % slides.length;
+          slides[current].classList.add("active");
+          dots[current].classList.add("active");
+        }
+
+        function next() { goToSlide(current + 1); }
+
+        function startTimer() { timer = setInterval(next, 5000); }
+        function resetTimer()  { clearInterval(timer); startTimer(); }
+
+        // expose for dot buttons
+        window.goToSlide = function (n) { goToSlide(n); resetTimer(); };
+
+        startTimer();
+      })();
+
+      /* ── THEME ── */
+      const body = document.body;
+      const themeIcon = document.getElementById("themeIcon");
+
+      function applyTheme(dark) {
+        body.classList.toggle("dark", dark);
+        themeIcon.className = dark ? "bi bi-sun-fill" : "bi bi-moon-fill";
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      }
+
+      function toggleTheme() {
+        applyTheme(!body.classList.contains("dark"));
+      }
+
+      // Restore saved theme
+      applyTheme(localStorage.getItem("theme") === "dark");
+
+      /* ── SEARCH & FILTER ── */
+      let activeCategory = "";
+
+      function filterByCity(city) {
+        // Scroll to hotels section and filter by city name
+        document.getElementById("hotels").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("searchInput").value = city;
+        applyFilters();
+      }
+
+      function filterByCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll(".cat-chip").forEach((c) => {
+          c.classList.toggle("active", c.dataset.cat === cat);
+        });
+        document.getElementById("filterCategory").value = cat;
+        applyFilters();
+      }
+
+      function applyFilters() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        const catSel =
+          document.getElementById("filterCategory").value || activeCategory;
+        const priceSel = document.getElementById("filterPrice").value;
+        const hotels = document.querySelectorAll(".hotel");
+        let visible = 0;
+
+        hotels.forEach((h) => {
+          const name = h.dataset.name || "";
+          const cat = h.dataset.cat || "";
+          const price = parseInt(h.dataset.price) || 0;
+
+          const matchQ = !query || name.includes(query);
+          const matchC = !catSel || cat === catSel;
+          const matchP =
+            !priceSel ||
+            (priceSel === "budget" && price < 100000) ||
+            (priceSel === "mid" && price >= 100000 && price <= 150000) ||
+            (priceSel === "luxury" && price > 150000);
+
+          const show = matchQ && matchC && matchP;
+          h.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+
+        document.getElementById("noResults").style.display =
+          visible === 0 ? "block" : "none";
+        document.getElementById("resultCount").textContent =
+          visible > 0
+            ? `${visible} propert${visible === 1 ? "y" : "ies"} found`
+            : "";
+      }
+
+      function clearSearch() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("filterCategory").value = "";
+        document.getElementById("filterPrice").value = "";
+        activeCategory = "";
+        document
+          .querySelectorAll(".cat-chip")
+          .forEach((c) => c.classList.remove("active"));
+        applyFilters();
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", applyFilters);
+      document
+        .getElementById("filterCategory")
+        .addEventListener("change", function () {
+          activeCategory = this.value;
+          applyFilters();
+        });
+      document
+        .getElementById("filterPrice")
+        .addEventListener("change", applyFilters);
+
+      // Keyboard support for category chips
+      document.querySelectorAll(".cat-chip").forEach((chip) => {
+        chip.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            chip.click();
+          }
+        });
+      });
+
+      /* ── HOTEL MODAL ── */
+      let currentHotelName = "";
+
+      function getBookingUrl(name, location) {
+        const query = encodeURIComponent(name + " " + location + " Nigeria");
+        return `https://www.booking.com/search.html?ss=${query}&lang=en-gb&no_rooms=1&group_adults=2`;
+      }
+
+      function openHotel(name, location, price, img, rating, desc) {
+        currentHotelName = name;
+        document.getElementById("hotelTitle").textContent = name;
+        document.getElementById("hotelLocation").textContent = location;
+        document.getElementById("hotelPrice").textContent = price;
+        document.getElementById("hotelImg").src = img;
+        document.getElementById("hotelImg").alt = name;
+        document.getElementById("hotelRating").textContent = "★ " + rating;
+        document.getElementById("hotelDesc").textContent = desc;
+
+        // Price breakdown
+        const numericPrice = parseInt(price.replace(/[^\d]/g, "")) || 0;
+        const tax = Math.round(numericPrice * 0.075);
+        const total = numericPrice + tax;
+        const fmt = (n) => "₦" + n.toLocaleString("en-NG");
+        document.getElementById("breakdownNightly").textContent = fmt(numericPrice);
+        document.getElementById("breakdownTax").textContent = fmt(tax);
+        document.getElementById("breakdownTotal").textContent = fmt(total);
+
+        // Update the Book button to go to Booking.com
+        const bookBtn = document.getElementById("proceedBookBtn");
+        bookBtn.innerHTML = '<i class="bi bi-calendar-check me-2"></i>Book on Booking.com';
+        bookBtn.onclick = function () {
+          window.open(getBookingUrl(name, location), "_blank", "noopener");
+        };
+
+        bootstrap.Modal.getOrCreateInstance(
+          document.getElementById("hotelModal"),
+        ).show();
+      }
+
+      /* ── BOOKING FORM ── */
+      // Set min date to today
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("checkIn").min = today;
+      document.getElementById("checkOut").min = today;
+
+      document
+        .getElementById("checkIn")
+        .addEventListener("change", function () {
+          document.getElementById("checkOut").min = this.value;
+          updateBookingSummary();
+        });
+      document
+        .getElementById("checkOut")
+        .addEventListener("change", updateBookingSummary);
+
+      function updateBookingSummary() {
+        const ci = document.getElementById("checkIn").value;
+        const co = document.getElementById("checkOut").value;
+        const summary = document.getElementById("bookingSummary");
+        if (ci && co && co > ci) {
+          const nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+          summary.textContent = `${nights} night${nights > 1 ? "s" : ""} selected`;
+          summary.classList.remove("d-none");
+        } else {
+          summary.classList.add("d-none");
+        }
+      }
+
+      function confirmBooking() {
+        const form = document.getElementById("bookingForm");
+        form.classList.add("was-validated");
+
+        const name = document.getElementById("guestName").value.trim();
+        const email = document.getElementById("guestEmail").value.trim();
+        const ci = document.getElementById("checkIn").value;
+        const co = document.getElementById("checkOut").value;
+        const adults = document.getElementById("adultsCount").value;
+        const children = document.getElementById("childrenCount").value;
+
+        if (!name || !email || !ci || !co || !adults || co <= ci) return;
+
+        bootstrap.Modal.getInstance(
+          document.getElementById("bookingModal"),
+        ).hide();
+        form.classList.remove("was-validated");
+        form.reset();
+        document.getElementById("bookingSummary").classList.add("d-none");
+
+        // Generate booking reference
+        const ref = "TNJ-" + Date.now().toString(36).toUpperCase().slice(-6);
+        const nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+        const fmt = (d) => new Date(d).toLocaleDateString("en-NG", { day:"numeric", month:"short", year:"numeric" });
+
+        document.getElementById("confRef").textContent = ref;
+        document.getElementById("confHotel").textContent = currentHotelName || "—";
+        document.getElementById("confCheckin").textContent = fmt(ci);
+        document.getElementById("confCheckout").textContent = fmt(co);
+        document.getElementById("confNights").textContent = nights + " night" + (nights !== 1 ? "s" : "");
+        document.getElementById("confGuests").textContent = adults + " adult" + (adults > 1 ? "s" : "") + (children > 0 ? ", " + children + " child" + (children > 1 ? "ren" : "") : "");
+
+        setTimeout(() => {
+          bootstrap.Modal.getOrCreateInstance(
+            document.getElementById("confirmModal"),
+          ).show();
+        }, 400);
+      }
+
+      /* ── WISHLIST ── */
+      function toggleWishlist(btn) {
+        btn.classList.toggle("active");
+        const added = btn.classList.contains("active");
+        showToast(
+          added ? "❤️ Added to wishlist!" : "🤍 Removed from wishlist.",
+          added ? "bg-danger" : "bg-secondary",
+        );
+      }
+
+      /* ── NEWSLETTER ── */
+      function subscribeNewsletter(e) {
+        e.preventDefault();
+        const email = document.getElementById("newsletterEmail").value;
+        if (!email) return;
+        document.getElementById("newsletterEmail").value = "";
+        showToast(
+          "✅ Subscribed! Watch your inbox for exclusive deals.",
+          "bg-success",
+        );
+      }
+
+      /* ── TOAST ── */
+      function showToast(msg, bgClass = "bg-dark") {
+        const toastEl = document.getElementById("mainToast");
+        toastEl.className = `toast align-items-center text-white border-0 ${bgClass}`;
+        document.getElementById("toastMsg").textContent = msg;
+        bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3500 }).show();
+      }
+
+      /* ── BACK TO TOP ── */
+      const btt = document.getElementById("backToTop");
+      window.addEventListener(
+        "scroll",
+        () => {
+          btt.classList.toggle("show", window.scrollY > 400);
+        },
+        { passive: true },
+      );
+
+      /* ── FADE-IN ON SCROLL ── */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+
+      /* ── INIT RESULT COUNT ── */
+      applyFilters();
+      /* ══════════════════════════════════════
+     AUTH SYSTEM
+  ══════════════════════════════════════ */
+      let currentUser = JSON.parse(localStorage.getItem("tn_user") || "null");
+      let pendingOtpCode = "";
+      let pendingOtpUser = null;
+      let otpTimerInterval = null;
+
+      (function restoreSession() {
+        if (currentUser) updateNavForUser(currentUser);
+      })();
+
+      function openAuth() {
+        if (currentUser) {
+          showUserMenu();
+          return;
+        }
+        bootstrap.Modal.getOrCreateInstance(
+          document.getElementById("authModal"),
+        ).show();
+      }
+
+      function switchAuthTab(tab, btn) {
+        document
+          .querySelectorAll(".auth-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".auth-tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("panel-" + tab).classList.add("active");
+        if (btn) btn.classList.add("active");
+      }
+
+      /* ── GOOGLE SIGN-IN ── */
+      const GOOGLE_CLIENT_ID = "938283131801-rk0pgrangpgrh6o4di3fhgf2hmmagfoo.apps.googleusercontent.com";
+
+      function googleSignIn() {
+        if (GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID_HERE") {
+          showToast("Google Sign-In not configured yet. Please add your Client ID.", "bg-warning text-dark");
+          return;
+        }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          ux_mode: "popup",
+        });
+        google.accounts.id.prompt((notification) => {
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            // Fallback: render a one-tap button in a container
+            google.accounts.id.renderButton(
+              document.getElementById("googleOneTapContainer"),
+              { theme: "outline", size: "large", width: 360 }
+            );
+          }
+        });
+      }
+
+      function handleGoogleCredential(response) {
+        // Decode the JWT credential to get user info
+        const payload = JSON.parse(atob(response.credential.split(".")[1]));
+        const user = {
+          name: payload.name,
+          email: payload.email,
+          avatar: payload.picture,
+          method: "google",
+        };
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("authModal")).hide();
+        loginSuccess(user);
+      }
+
+      function doLogin() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPass").value;
+        if (!email || !pass) {
+          showToast("Please fill in all fields.", "bg-danger");
+          return;
+        }
+        const stored = JSON.parse(localStorage.getItem("tn_users") || "[]");
+        const found = stored.find(
+          (u) => u.email.toLowerCase() === email.toLowerCase(),
+        );
+        if (!found) {
+          showToast("No account found. Please sign up first.", "bg-danger");
+          return;
+        }
+        if (found.pass !== btoa(pass)) {
+          showToast("Incorrect password. Try again.", "bg-danger");
+          return;
+        }
+        loginSuccess(found);
+      }
+
+      function doSignup() {
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const phone = document.getElementById("signupPhone").value.trim();
+        const pass = document.getElementById("signupPass").value;
+        if (!name || !email || !pass) {
+          showToast("Please fill in all required fields.", "bg-danger");
+          return;
+        }
+        if (pass.length < 8) {
+          showToast("Password must be at least 8 characters.", "bg-danger");
+          return;
+        }
+        const stored = JSON.parse(localStorage.getItem("tn_users") || "[]");
+        if (stored.find((u) => u.email.toLowerCase() === email.toLowerCase())) {
+          showToast("An account with this email already exists.", "bg-danger");
+          return;
+        }
+        const user = {
+          name,
+          email,
+          phone,
+          pass: btoa(pass),
+          avatar:
+            "https://ui-avatars.com/api/?name=" +
+            encodeURIComponent(name) +
+            "&background=ff7a00&color=fff&size=80",
+          method: "email",
+        };
+        stored.push(user);
+        localStorage.setItem("tn_users", JSON.stringify(stored));
+        sendOtp(user, "signup");
+      }
+
+      function showOtpRequest(e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        if (!email) {
+          showToast("Enter your email first.", "bg-warning");
+          return;
+        }
+        const stored = JSON.parse(localStorage.getItem("tn_users") || "[]");
+        const found = stored.find(
+          (u) => u.email.toLowerCase() === email.toLowerCase(),
+        );
+        if (!found) {
+          showToast("No account found for this email.", "bg-danger");
+          return;
+        }
+        sendOtp(found, "login");
+      }
+
+      function sendOtp(user, reason) {
+        pendingOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        pendingOtpUser = { ...user, reason };
+        const dest = user.phone || user.email;
+        document.getElementById("otpDesc").innerHTML =
+          "A 6-digit code has been sent to <strong>" +
+          dest +
+          '</strong>.<br><small class="text-muted">(Demo code: <strong style="color:var(--accent)">' +
+          pendingOtpCode +
+          "</strong>)</small>";
+        document
+          .querySelectorAll("#otpInputs input")
+          .forEach((i) => (i.value = ""));
+        switchAuthTab("otp", null);
+        startOtpTimer(60);
+        showToast("OTP sent to " + dest, "bg-success");
+      }
+
+      function startOtpTimer(secs) {
+        clearInterval(otpTimerInterval);
+        const el = document.getElementById("otpTimer");
+        el.textContent = "(" + secs + "s)";
+        otpTimerInterval = setInterval(() => {
+          secs--;
+          el.textContent = secs > 0 ? "(" + secs + "s)" : "";
+          if (secs <= 0) clearInterval(otpTimerInterval);
+        }, 1000);
+      }
+
+      function resendOtp() {
+        if (pendingOtpUser) sendOtp(pendingOtpUser, pendingOtpUser.reason);
+      }
+
+      function verifyOtp() {
+        const entered = Array.from(
+          document.querySelectorAll("#otpInputs input"),
+        )
+          .map((i) => i.value)
+          .join("");
+        if (entered.length < 6) {
+          showToast("Enter all 6 digits.", "bg-warning");
+          return;
+        }
+        if (entered !== pendingOtpCode) {
+          showToast("Incorrect code. Try again.", "bg-danger");
+          return;
+        }
+        clearInterval(otpTimerInterval);
+        loginSuccess(pendingOtpUser);
+      }
+
+      document.querySelectorAll("#otpInputs input").forEach((inp, i, arr) => {
+        inp.addEventListener("input", () => {
+          inp.value = inp.value.replace(/\D/g, "");
+          if (inp.value && i < arr.length - 1) arr[i + 1].focus();
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !inp.value && i > 0) arr[i - 1].focus();
+        });
+      });
+
+      function loginSuccess(user) {
+        currentUser = user;
+        localStorage.setItem("tn_user", JSON.stringify(user));
+        bootstrap.Modal.getInstance(
+          document.getElementById("authModal"),
+        )?.hide();
+        updateNavForUser(user);
+        showWelcomeBanner(user.name);
+      }
+
+      function updateNavForUser(user) {
+        const btn = document.getElementById("navAuthBtn");
+        btn.innerHTML =
+          '<img src="' +
+          user.avatar +
+          '" class="user-avatar me-1" alt="' +
+          user.name +
+          '"> ' +
+          user.name.split(" ")[0];
+        btn.onclick = showUserMenu;
+      }
+
+      function showUserMenu() {
+        if (
+          confirm(
+            "Signed in as " + currentUser.name + "\n\nClick OK to sign out.",
+          )
+        ) {
+          currentUser = null;
+          localStorage.removeItem("tn_user");
+          const btn = document.getElementById("navAuthBtn");
+          btn.innerHTML = '<i class="bi bi-person-circle me-1"></i>Sign In';
+          btn.onclick = openAuth;
+          showToast("Signed out. See you soon!", "bg-secondary");
+        }
+      }
+
+      function showWelcomeBanner(name) {
+        const existing = document.getElementById("welcomeBanner");
+        if (existing) existing.remove();
+        const banner = document.createElement("div");
+        banner.id = "welcomeBanner";
+        banner.className = "welcome-banner";
+        banner.innerHTML =
+          "Welcome, " + name + "! Enjoy your TravelNaija experience.";
+        document.body.appendChild(banner);
+        setTimeout(() => banner.remove(), 4200);
+      }
+
+      function togglePwd(id, btn) {
+        const inp = document.getElementById(id);
+        const isText = inp.type === "text";
+        inp.type = isText ? "password" : "text";
+        btn.innerHTML = isText
+          ? '<i class="bi bi-eye"></i>'
+          : '<i class="bi bi-eye-slash"></i>';
+      }
+    </script>
+  </body>
+</html>
